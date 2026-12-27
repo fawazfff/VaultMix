@@ -1,0 +1,49 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1600
+PlayResY: 900
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, OutlineColour, BackColour, Bold, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV
+Style: Default,DejaVu Sans,42,&H00FFFFFF,&H00000000,&H90000000,-1,3,2,0,2,60,60,42
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:02.52,Default,,0,0,0,,One weekly amount, split across baskets\Nby
+Dialogue: 0,0:00:02.52,0:00:04.79,Default,,0,0,0,,rules. This is VaultMix, the rule book
+Dialogue: 0,0:00:04.79,0:00:07.62,Default,,0,0,0,,for buying Montra Composites every week\Nwithout
+Dialogue: 0,0:00:07.62,0:00:08.15,Default,,0,0,0,,drifting.
+Dialogue: 0,0:00:08.51,0:00:10.62,Default,,0,0,0,,Pick fifty dollars a week and the
+Dialogue: 0,0:00:10.62,0:00:13.20,Default,,0,0,0,,AI growth preset. Forty percent AI Boom,
+Dialogue: 0,0:00:13.20,0:00:16.28,Default,,0,0,0,,thirty five Artificial Inu, twenty five\NCompute.
+Dialogue: 0,0:00:16.28,0:00:18.96,Default,,0,0,0,,Exact dollar splits, exact share counts\Nat
+Dialogue: 0,0:00:18.96,0:00:21.60,Default,,0,0,0,,live basket values, three basket trades\Na
+Dialogue: 0,0:00:21.60,0:00:21.92,Default,,0,0,0,,week.
+Dialogue: 0,0:00:22.28,0:00:24.54,Default,,0,0,0,,Want it steadier, or smaller? One click
+Dialogue: 0,0:00:24.54,0:00:26.50,Default,,0,0,0,,to the Steady preset, one click to
+Dialogue: 0,0:00:26.50,0:00:28.71,Default,,0,0,0,,twenty five a week. The sliders retune
+Dialogue: 0,0:00:28.71,0:00:31.13,Default,,0,0,0,,the rule, and the weights always\Nnormalise
+Dialogue: 0,0:00:31.13,0:00:32.46,Default,,0,0,0,,to one hundred percent.
+Dialogue: 0,0:00:32.82,0:00:35.59,Default,,0,0,0,,Now what you actually own. VaultMix\Nunpacks
+Dialogue: 0,0:00:35.59,0:00:37.65,Default,,0,0,0,,all three baskets leg by leg and
+Dialogue: 0,0:00:37.65,0:00:40.55,Default,,0,0,0,,aggregates by token, so overlaps cannot\Nhide.
+Dialogue: 0,0:00:40.55,0:00:43.26,Default,,0,0,0,,Any underlying slice under one dollar\Ngets
+Dialogue: 0,0:00:43.26,0:00:44.29,Default,,0,0,0,,flagged as dust.
+Dialogue: 0,0:00:44.65,0:00:47.06,Default,,0,0,0,,Rules drift. So tell VaultMix today's\Nmix
+Dialogue: 0,0:00:47.06,0:00:49.12,Default,,0,0,0,,and your vault value, move a target
+Dialogue: 0,0:00:49.12,0:00:51.47,Default,,0,0,0,,slider, and the drift trades appear: buy
+Dialogue: 0,0:00:51.47,0:00:53.76,Default,,0,0,0,,this, sell that, in dollars and shares,
+Dialogue: 0,0:00:53.76,0:00:54.82,Default,,0,0,0,,back to your rule.
+Dialogue: 0,0:00:55.18,0:00:57.77,Default,,0,0,0,,Before any rebalance, the price guard\Nasks
+Dialogue: 0,0:00:57.77,0:01:01.41,Default,,0,0,0,,HyperCore itself, through Elysium's read\Nprecompiles. Mark,
+Dialogue: 0,0:01:01.41,0:01:03.88,Default,,0,0,0,,oracle, best bid and ask, live. Ethereum
+Dialogue: 0,0:01:03.88,0:01:06.04,Default,,0,0,0,,agrees within a tenth of a percent.
+Dialogue: 0,0:01:06.04,0:01:06.85,Default,,0,0,0,,Guard passes.
+Dialogue: 0,0:01:07.21,0:01:09.54,Default,,0,0,0,,Now watch it refuse. Hype's oracle on
+Dialogue: 0,0:01:09.54,0:01:11.87,Default,,0,0,0,,testnet alpha is stale, a hundred ten
+Dialogue: 0,0:01:11.87,0:01:14.44,Default,,0,0,0,,dollars against a sixty nine dollar\Nmark.
+Dialogue: 0,0:01:14.44,0:01:16.58,Default,,0,0,0,,Over the one percent limit, so the
+Dialogue: 0,0:01:16.58,0:01:19.10,Default,,0,0,0,,rebalance is refused. A guard that never
+Dialogue: 0,0:01:19.10,0:01:20.48,Default,,0,0,0,,refuses is decoration.
+Dialogue: 0,0:01:20.84,0:01:23.24,Default,,0,0,0,,Back under a passing guard, the\Nrebalance
+Dialogue: 0,0:01:23.24,0:01:25.82,Default,,0,0,0,,is prepared with its HyperCore block\Nnumber,
+Dialogue: 0,0:01:25.82,0:01:27.53,Default,,0,0,0,,and the whole mix copies as a
+Dialogue: 0,0:01:27.53,0:01:30.16,Default,,0,0,0,,link. VaultMix. Weekly rules, guarded\Nprices.

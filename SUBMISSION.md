@@ -19,8 +19,8 @@ Does your project use Elysium precompiles? Yes, honestly. The guard runs on them
 
 ## Links
 - Live app: PENDING DEPLOY
-- GitHub: PENDING REPO
-- Demo video: demo/VaultMix-demo.mp4
+- GitHub: https://github.com/fawazfff/VaultMix
+- Demo video: demo/VaultMix-demo.mp4 (90s, Kokoro bm_george open-source voice, flowing burned captions, visible cursor clicks; local file, binary not in repo snapshot)
 
 ## Why it is different from my other entries
 HarvestMate is about rewards. TwinCheck is about baskets sharing a name. LeaveBehind is about redeeming around a frozen leg. VaultMix is the weekly vault rule across baskets, with a precompile price guard. Different problem, different mechanic, different design.
