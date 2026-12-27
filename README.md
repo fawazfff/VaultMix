@@ -1,0 +1,36 @@
+# VaultMix
+
+One weekly amount, split across baskets by rules.
+
+VaultMix is a rule book for buying Montra Composites weekly: pick $25, $50, $100 or your own amount, choose a goal preset, and split it across three live Composites with allocation sliders. It shows exact dollar splits and share counts, unpacks your real underlying exposure leg by leg, plans the drift trades that restore your target weights, and guards every rebalance with live Elysium precompile prices.
+
+## The price guard (Elysium precompiles, actually used)
+
+Before a rebalance is prepared, VaultMix reads HyperCore prices through Elysium's EL1Read precompiles on testnet alpha, chain 99801, RPC https://testnet-rpc.elysium.kinetiq.xyz:
+
+- markPx at 0x0000000000000000000000000000000000000806
+- oraclePx at 0x0000000000000000000000000000000000000807
+- l1BlockNumber at 0x0000000000000000000000000000000000000809
+- perpAssetInfo at 0x000000000000000000000000000000000000080a (asset ids verified: SOL 0, BTC 3, ETH 4, HYPE 135)
+- bbo at 0x000000000000000000000000000000000000080e
+
+Calls use raw ABI eth_call with no selector, exactly as the precompiles expect: calldata is abi.encode(uint32 asset). Prices scale by 10^(6-szDecimals).
+
+Rule: if mark and oracle disagree by more than 1%, the rebalance is refused. This is live, not theoretical. At build time ETH agreed within about 0.06% and SOL within about 0.56%, while HYPE read mark $69.267 against a stale oracle at $110.50, a gap over 37%. The HYPE guard refuses, on screen, by name.
+
+Honesty labels: the baskets are Montra's live mainnet catalogue. The guard reads Elysium testnet alpha and says so. If the live guard fetch fails, the panel shows the last verified reading and labels it as a snapshot. No price is ever invented.
+
+## Solidity
+
+- `contracts/EL1Read.sol`: adapter library, raw staticcall to the precompiles, no selector.
+- `contracts/VaultMixGuard.sol`: gap check in basis points, `requireGuard` reverts when mark and oracle disagree by more than 100 bps.
+
+## How it is different
+
+HarvestMate is about rewards. TwinCheck is about baskets sharing a name. LeaveBehind is about redeeming around a frozen leg. VaultMix is about the weekly rule across baskets, with a precompile price guard on the rebalance. The small-money dust check survives as a secondary insight inside the exposure view.
+
+## Run it
+
+Any static server, or `npm start`. On Vercel, `/api/composites` proxies Montra's catalogue and `/api/guard` reads the Elysium precompiles server-side with caching and rate-limit-friendly spacing. Bundled snapshots are fallbacks and are labelled when used.
+
+Tests: `npm test`

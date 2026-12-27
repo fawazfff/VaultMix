@@ -1,0 +1,1 @@
+{"name":"vaultmix","version":"1.0.0","private":true,"description":"One weekly amount, split across baskets by rules. Guarded by live Elysium precompiles.","license":"MIT","scripts":{"test":"node --test tests/*.test.mjs","start":"python3 -m http.server 3199"}}

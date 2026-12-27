@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How VaultMix works</title><meta name="description" content="Weekly rules across three Montra Composites, exposure unpacked, drift trades planned, and a live Elysium precompile price guard on every rebalance.">
+<link rel="icon" href="favicon.svg"><link rel="stylesheet" href="styles.css"></head><body><main>
+<div class="top"><nav class="pillnav"><a class="brand" href="./"><img src="logo.svg" alt="">VaultMix</a>
+<div class="navlinks"><a href="./#tool">Build a mix</a><a href="./#guard">Price guard</a><a href="how-it-works.html">How it works</a></div>
+<a class="cta" href="./#tool">Mix my $50</a></nav></div>
+<section class="hero"><h1>Rules in.<br><span class="blue">Drift out.</span></h1>
+<p class="lede">VaultMix turns one weekly amount into a standing rule across three baskets, then keeps that rule honest.</p></section>
+<div class="steps">
+<article><span>1</span><h2>Set the weekly rule</h2><p>Pick $25, $50, $100 or your own amount. Choose a goal preset or build your own three-basket mix, then set allocation sliders. Weights always normalise to 100%.</p></article>
+<article><span>2</span><h2>See exact shares</h2><p>Each basket gets its dollar split and its exact share count at the basket's live catalogue value. No rounding theatre, no invented fees.</p></article>
+<article><span>3</span><h2>Unpack the exposure</h2><p>Three baskets can hide the same token three times. VaultMix unpacks every leg, aggregates by token, and flags any slice under $1. Small money still matters inside a vault.</p></article>
+<article><span>4</span><h2>Plan the drift trades</h2><p>Enter today's mix and vault value. When targets change or prices move your weights, VaultMix lists the buy and sell trades, in dollars and shares, that restore your rules.</p></article>
+<article><span>5</span><h2>Pass the price guard</h2><p>Before a rebalance is prepared, VaultMix reads HyperCore mark, oracle and best bid/ask through Elysium's EL1Read precompiles. Mark and oracle must agree within 1%, or the rebalance is refused.</p></article>
+<article><span>6</span><h2>Honest about testnet</h2><p>The baskets are Montra's live mainnet catalogue. The guard reads Elysium testnet alpha, chain 99801, and labels itself. Right now HYPE's testnet oracle is stale, so the HYPE guard refuses. A guard that never refuses is decoration.</p></article>
+</div>
+<section class="howband"><h2>Under the hood</h2>
+<p>The repo ships the Solidity side too: an EL1Read adapter that staticcalls the precompiles with raw ABI arguments and no selector, exactly as Elysium expects, plus a VaultMixGuard contract whose requireGuard reverts when mark and oracle disagree by more than 100 basis points. The website runs the same rule against the same precompiles, live.</p>
+<a class="btn" href="./#tool">Build a mix</a></section>
+<p class="fine">VaultMix is a planning tool. It does not custody funds, place trades, or promise returns. Prices and weights are read live and can move between reading and acting, which is exactly why the guard exists.</p>
+<footer>VaultMix, built for the Montra Composites competition. <a href="./">Back to the tool</a></footer>
+</main></body></html>

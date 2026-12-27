@@ -1,0 +1,11 @@
+import test from 'node:test';import assert from 'node:assert';import {createRequire} from 'node:module';
+const {plan,exposure,drift,guard,normalize}=createRequire(import.meta.url)('../logic.js');
+const A={name:'A',symbol:'A',address:'0xa',valueUsd:10,legs:[{symbol:'X',weightBps:6000},{symbol:'Y',weightBps:4000}]};
+const B={name:'B',symbol:'B',address:'0xb',valueUsd:50,legs:[{symbol:'Y',weightBps:5000},{symbol:'Z',weightBps:5000}]};
+test('weights normalize to 100',()=>assert.ok(Math.abs(normalize([2,1,1]).reduce((a,b)=>a+b)-100)<1e-9));
+test('weekly plan dollars and exact shares',()=>{const p=plan(50,[{basket:A,weight:60},{basket:B,weight:40}]);assert.equal(p[0].dollars,30);assert.equal(p[0].shares,3);assert.equal(p[1].shares,0.4)});
+test('exposure unpacks and aggregates legs',()=>{const e=exposure(50,[{basket:A,weight:60},{basket:B,weight:40}]);assert.equal(e[0].symbol,'Y');assert.equal(e[0].dollars,22);assert.ok(Math.abs(e.reduce((a,x)=>a+x.dollars,0)-50)<1e-9)});
+test('dust flag under $1 in exposure',()=>{const e=exposure(10,[{basket:A,weight:90},{basket:B,weight:10}]);assert.equal(e.find(x=>x.symbol==='Z').dust,true)});
+test('drift trades when target changes',()=>{const d=drift(500,[{basket:A,weight:70},{basket:B,weight:30}],[50,50]);assert.equal(d[0].action,'buy');assert.equal(d[0].deltaDollars,100);assert.equal(d[1].action,'sell');assert.equal(d[1].deltaShares,-2)});
+test('guard passes tight gap, refuses wide gap',()=>{assert.equal(guard(1578.3,1579.11).ok,true);assert.equal(guard(69.267,110.5).ok,false);assert.ok(guard(69.267,110.5).gapPct>37)});
+test('guard refuses with no prices',()=>assert.equal(guard(null,100).ok,false));

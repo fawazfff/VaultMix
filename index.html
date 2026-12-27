@@ -1,0 +1,73 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VaultMix: one weekly amount, split across baskets by rules</title>
+<meta name="description" content="Pick a weekly amount and a goal. VaultMix splits it across three live Montra Composites, unpacks your real exposure, plans rebalance drift trades, and guards every rebalance with live Elysium precompile prices.">
+<link rel="icon" href="favicon.svg"><link rel="stylesheet" href="styles.css">
+<meta property="og:title" content="VaultMix"><meta property="og:description" content="One weekly amount, split across baskets by rules. Guarded by live Elysium precompiles."><meta property="og:image" content="logo.svg">
+</head><body><main>
+<div class="top"><nav class="pillnav"><a class="brand" href="./"><img src="logo.svg" alt="">VaultMix</a>
+<div class="navlinks"><a href="#tool">Build a mix</a><a href="#guard">Price guard</a><a href="how-it-works.html">How it works</a></div>
+<a class="cta" href="#tool">Mix my $50</a></nav></div>
+
+<section class="hero">
+<p class="badge"><b>Live baskets, live guard</b> <span id="catcount">loading</span></p>
+<h1>One weekly amount.<br>Split across baskets <span class="blue">by rules.</span></h1>
+<p class="lede">Buying one basket weekly is easy. Buying the right mix of baskets, every week, at the right weights, is where people drift. VaultMix is the rule book: pick an amount and a goal, split it across three live Montra Composites, see your real exposure unpacked, and rebalance only when live Elysium prices say it is safe.</p>
+
+<div class="tool" id="tool">
+<div class="toolhead"><h2>Build your weekly mix</h2><span class="live" id="livetag">Fetching live baskets</span></div>
+
+<p class="label">1. Weekly amount</p>
+<div class="amounts" id="amounts">
+<button class="amt" data-amt="25">$25 / week</button><button class="amt on" data-amt="50">$50 / week</button><button class="amt" data-amt="100">$100 / week</button>
+<label class="custom">$<input id="custom" type="number" min="1" max="100000" placeholder="custom" aria-label="Custom weekly amount"></label>
+</div>
+
+<p class="label">2. Goal preset, then tune the sliders</p>
+<div class="presets">
+<button class="chip" data-preset="steady">Steady <b>Bedrock, Elon, Megacap</b></button>
+<button class="chip" data-preset="ai">AI growth <b>AI Boom, Artificial Inu, Compute</b></button>
+<button class="chip" data-preset="broad">Broad bag <b>Megacap, Compute, Bedrock</b></button>
+</div>
+<div class="slots" id="slots"></div>
+<div id="planout"></div>
+
+<p class="label">3. What you actually own, unpacked</p>
+<div class="exposure" id="exposure"></div>
+<p class="fine" id="dustnote"></p>
+
+<p class="label">4. Rebalance drift</p>
+<p class="sub">Tell VaultMix what your mix looks like today and what the vault is worth. Move a target slider above and the drift trades update. This is the trade list that brings you back to your rules.</p>
+<div class="currents" id="currents"></div>
+<div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+<label class="pv">Vault value $<input id="pv" type="number" min="1" value="500" aria-label="Current vault value in dollars"></label>
+</div>
+<div id="drift"></div>
+
+<div class="guard" id="guard">
+<h3>The price guard: Elysium precompiles, live</h3>
+<p class="sub" id="guardsource">Reading HyperCore mark, oracle and best bid/ask from Elysium testnet alpha precompiles (chain 99801). Composites above are Montra mainnet catalogue baskets. The guard is testnet alpha, and it says so.</p>
+<div class="guardbtns" id="guardbtns">
+<button class="gbtn on" data-guard="ETH">ETH guard</button>
+<button class="gbtn" data-guard="SOL">SOL guard</button>
+<button class="gbtn" data-guard="HYPE">HYPE guard</button>
+</div>
+<div id="guardout"><p class="sub">Fetching precompile prices.</p></div>
+<div class="actions">
+<button class="btn" id="prepare" style="background:#c6f542;color:#16240a">Prepare this rebalance</button>
+<button class="btn ghost" id="copylink">Copy link to this mix</button>
+</div>
+<p class="sub" id="prepareout" style="margin-top:12px"></p>
+</div>
+</div>
+</section>
+
+<section class="howband">
+<h2>A vault of baskets needs a guard, not a group chat.</h2>
+<p>Rules decide the split. Live weights decide the exposure. And before any rebalance, VaultMix asks HyperCore itself, through Elysium's read precompiles, whether mark and oracle prices agree. If they disagree by more than 1%, the rebalance is refused. On testnet alpha right now, HYPE's oracle is stale and the guard proves it by refusing. That is the point of a guard.</p>
+<a class="btn" href="how-it-works.html">How VaultMix works</a>
+</section>
+<p class="fine">Splits are exact from live leg weights: allocation times weightBps divided by 10,000. Shares are dollars divided by each basket's live catalogue value. VaultMix does not invent fees, savings or returns, and a weekly plan is a rule, not a promise. Guard prices come from Elysium testnet alpha precompiles at 0x...0806 (mark), 0x...0807 (oracle), 0x...0809 (HyperCore block) and 0x...080e (best bid/ask), read with raw ABI eth_call, no selector. Asset ids verified through perpAssetInfo at 0x...080a.</p>
+<footer>VaultMix, built for the Montra Composites competition. <a href="how-it-works.html">How it works</a></footer>
+</main>
+<script src="logic.js"></script><script src="app.js"></script>
+</body></html>
