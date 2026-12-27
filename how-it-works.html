@@ -1,9 +1,17 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>How VaultMix works</title><meta name="description" content="Weekly rules across three Montra Composites, exposure unpacked, drift trades planned, and a live Elysium precompile price guard on every rebalance.">
-<link rel="icon" href="favicon.svg"><link rel="stylesheet" href="styles.css"></head><body><main>
-<div class="top"><nav class="pillnav"><a class="brand" href="./"><img src="logo.svg" alt="">VaultMix</a>
-<div class="navlinks"><a href="./#tool">Build a mix</a><a href="./#guard">Price guard</a><a href="how-it-works.html">How it works</a></div>
-<a class="cta" href="./#tool">Mix my $50</a></nav></div>
+<link rel="icon" href="favicon.svg"><link rel="stylesheet" href="styles.css"></head><body>
+<aside class="side">
+ <a class="brand" href="./"><img src="logo.svg" alt="">VaultMix</a>
+ <p class="sidecap">Weekly vault allocator</p>
+ <nav class="sidenav">
+  <a href="./">Overview</a><a href="./#tool">Build a mix</a><a href="./#exposurewrap">Real exposure</a>
+  <a href="./#driftwrap">Rebalance drift</a><a href="./#guard">Price guard</a><a href="how-it-works.html" class="on">How it works</a>
+ </nav>
+ <div class="sideguard"><b>Guard rule</b><p>Mark and oracle must agree within <strong>1%</strong>, read live from Elysium precompiles, or the rebalance is refused.</p><a href="./#guard">See it refuse HYPE →</a></div>
+ <p class="sidefoot">Montra Composites catalogue, mainnet. Guard prices, Elysium testnet alpha. Both labelled, never blended.</p>
+</aside>
+<main><div class="topbar"><span class="crumb">VaultMix <span>/</span> How it works</span><a class="cta" href="./#tool">Mix my $50</a></div>
 <section class="hero"><h1>Rules in.<br><span class="blue">Drift out.</span></h1>
 <p class="lede">VaultMix turns one weekly amount into a standing rule across three baskets, then keeps that rule honest.</p></section>
 <div class="steps">
@@ -16,7 +24,7 @@
 </div>
 <section class="howband"><h2>Under the hood</h2>
 <p>The repo ships the Solidity side too: an EL1Read adapter that staticcalls the precompiles with raw ABI arguments and no selector, exactly as Elysium expects, plus a VaultMixGuard contract whose requireGuard reverts when mark and oracle disagree by more than 100 basis points. The website runs the same rule against the same precompiles, live.</p>
-<a class="btn" href="./#tool">Build a mix</a></section>
+<a class="btn lime" href="./#tool">Build a mix</a></section>
 <p class="fine">VaultMix is a planning tool. It does not custody funds, place trades, or promise returns. Prices and weights are read live and can move between reading and acting, which is exactly why the guard exists.</p>
 <footer>VaultMix, built for the Montra Composites competition. <a href="./">Back to the tool</a></footer>
 </main></body></html>

@@ -6,17 +6,25 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 function icon(url,name){return url?`<img class="compicon" src="${esc(url)}" alt="" loading="lazy" onerror="this.outerHTML='<span class=\\'compicon\\'>${esc(name.slice(0,1))}</span>'">`:`<span class="compicon" style="background:${COLORS[(name.charCodeAt(0)||0)%8]}">${esc(name.slice(0,1).toUpperCase())}</span>`}
 function byName(name){return baskets.filter(b=>b.name===name).sort((a,b)=>b.legs.length-a.legs.length)[0]}
 const PRESETS={steady:[['Bedrock',50],['Elon',30],['Megacap',20]],ai:[['AI Boom',40],['Artificial Inu',35],['Compute',25]],broad:[['Megacap',40],['Compute',30],['Bedrock',30]]};
-function setPreset(key){slots=PRESETS[key].map(([n,w])=>({basket:byName(n),weight:w}));current=slots.map(s=>s.weight);renderAll()}
-function renderSlots(){
+function setPreset(key){document.querySelectorAll('[data-preset]').forEach(x=>x.classList.toggle('on',x.dataset.preset===key));slots=PRESETS[key].map(([n,w])=>({basket:byName(n),weight:w}));current=slots.map(s=>s.weight);renderAll()}
+const SLOTCOLORS=['#2f7bff','#c6f542','#ff6a1a'];
+function renderSlots(rebuild=true){
  const p=VaultMix.plan(amount,slots);
- $('#slots').innerHTML=slots.map((s,i)=>`<div class="slot">
+ const mb=$('#mixbar');if(mb)mb.innerHTML=p.map((x,i)=>`<i style="width:${x.pct}%;background:${SLOTCOLORS[i]}"></i>`).join('');
+ if(!rebuild){
+  document.querySelectorAll('#slots .slot').forEach((el,i)=>{
+   el.querySelector('.pct').textContent=p[i].pct.toFixed(0)+'%';
+   el.querySelector('.dollars').innerHTML=`<b>${VaultMix.money(p[i].dollars)} / week</b><br>${p[i].shares!==null?p[i].shares.toFixed(4)+' shares at '+VaultMix.money(p[i].price)+' each':'share price unavailable'}`;});
+ }else{
+ $('#slots').innerHTML=slots.map((s,i)=>`<div class="slot s${i}">
   <div class="slothead">${icon(s.basket.imageUrl,s.basket.name)}<div><b>${esc(s.basket.name)}</b><small>${s.basket.legs.length} legs inside, ${s.basket.holders??0} holders</small></div></div>
   <select data-slot="${i}" aria-label="Basket ${i+1}">${baskets.map(b=>`<option value="${b.address}" ${b.address===s.basket.address?'selected':''}>${esc(b.name)} (${esc(b.symbol)}, ${b.legs.length} legs)</option>`).join('')}</select>
   <div class="pct">${p[i].pct.toFixed(0)}%</div>
   <input type="range" min="0" max="100" value="${s.weight}" data-weight="${i}" aria-label="Allocation for ${esc(s.basket.name)}">
   <div class="dollars"><b>${VaultMix.money(p[i].dollars)} / week</b><br>${p[i].shares!==null?p[i].shares.toFixed(4)+' shares at '+VaultMix.money(p[i].price)+' each':'share price unavailable'}</div></div>`).join('');
  document.querySelectorAll('[data-slot]').forEach(el=>el.onchange=()=>{slots[+el.dataset.slot].basket=baskets.find(b=>b.address===el.value);renderAll()});
- document.querySelectorAll('[data-weight]').forEach(el=>el.oninput=()=>{slots[+el.dataset.weight].weight=+el.value;renderAll(false)});
+ document.querySelectorAll('[data-weight]').forEach(el=>el.oninput=()=>{slots[+el.dataset.weight].weight=+el.value;renderSlots(false)});
+ }
  $('#planout').innerHTML=`<div class="verdict friendly" style="margin-top:16px"><div><h3>${VaultMix.money(amount)} every week, three baskets, one rule</h3>
  <p>${p.map(x=>`${esc(x.name)} ${VaultMix.money(x.dollars)}`).join(', ')}. Four weeks at this rule is ${VaultMix.money(amount*4)} split the same way. That is arithmetic, not a return promise.</p></div>
  <div class="facts"><div class="fact"><b>${slots.reduce((a,s)=>a+s.basket.legs.length,0)}</b><small>legs under the hood</small></div>
@@ -33,7 +41,10 @@ function renderCurrents(){
  const cur=VaultMix.normalize(current);
  $('#currents').innerHTML=slots.map((s,i)=>`<div class="current"><label>Today: ${esc(s.basket.name)} at ${cur[i].toFixed(0)}%</label>
  <input type="range" min="0" max="100" value="${current[i]}" data-current="${i}" aria-label="Current weight for ${esc(s.basket.name)}"></div>`).join('');
- document.querySelectorAll('[data-current]').forEach(el=>el.oninput=()=>{current[+el.dataset.current]=+el.value;renderCurrents();renderDrift()});
+ document.querySelectorAll('[data-current]').forEach(el=>el.oninput=()=>{current[+el.dataset.current]=+el.value;
+ const cur=VaultMix.normalize(current);
+ document.querySelectorAll('#currents .current label').forEach((lb,i)=>lb.textContent=`Today: ${slots[i].basket.name} at ${cur[i].toFixed(0)}%`);
+ renderDrift()});
 }
 function renderDrift(){
  const pv=parseFloat($('#pv').value)||0;const d=VaultMix.drift(pv,slots,current);
@@ -43,7 +54,7 @@ function renderDrift(){
 function syncUrl(){const u=new URL(location.href);u.searchParams.set('amount',amount);
  u.searchParams.set('mix',slots.map(s=>s.basket.address).join(','));u.searchParams.set('w',slots.map(s=>s.weight).join(','));
  history.replaceState(null,'',u)}
-function renderAll(rebuild=true){if(rebuild||true)renderSlots()}
+function renderAll(rebuild=true){renderSlots(rebuild)}
 document.querySelectorAll('.amt').forEach(b=>b.onclick=()=>{amount=+b.dataset.amt;$('#custom').value='';document.querySelectorAll('.amt').forEach(x=>x.classList.toggle('on',x===b));renderSlots()});
 $('#custom').addEventListener('input',e=>{const v=parseFloat(e.target.value);if(v>0){amount=Math.min(v,100000);document.querySelectorAll('.amt').forEach(x=>x.classList.remove('on'));renderSlots()}});
 document.querySelectorAll('[data-preset]').forEach(b=>b.onclick=()=>setPreset(b.dataset.preset));

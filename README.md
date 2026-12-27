@@ -34,3 +34,9 @@ HarvestMate is about rewards. TwinCheck is about baskets sharing a name. LeaveBe
 Any static server, or `npm start`. On Vercel, `/api/composites` proxies Montra's catalogue and `/api/guard` reads the Elysium precompiles server-side with caching and rate-limit-friendly spacing. Bundled snapshots are fallbacks and are labelled when used.
 
 Tests: `npm test`
+
+## Design
+
+Dark allocator dashboard adapted from Oravo, a free Framer template for automated investing and DCA tools (https://www.framer.com/marketplace/templates/oravo/), recoloured in Montra blue, lime and orange. Fixed sidebar, left-aligned hero, dashboard panels: deliberately distinct from the cream pill-nav layout of HedgeBasket and SmallBag.
+
+Demo voice: Kokoro open-source TTS (bm_george), generated locally, no paid voice service.
