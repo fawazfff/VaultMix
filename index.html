@@ -38,7 +38,7 @@
    <div class="herobtns"><a class="btn lime" href="#tool">Build my weekly mix</a><a class="btn ghost" href="how-it-works.html">How it works</a></div>
   </div>
   <div class="rulecard" aria-label="How the weekly rule works">
-   <div class="rcrow"><span>Every week</span><b>$50 goes in</b></div>
+   <div class="rcrow"><span>Example rule, every week</span><b>$50 goes in</b></div>
    <div class="rcbar"><i style="width:40%;background:#2f7bff"></i><i style="width:35%;background:#c6f542"></i><i style="width:25%;background:#ff6a1a"></i></div>
    <div class="rcrow small"><span><i class="dot" style="background:#2f7bff"></i>AI Boom</span><b>40% · $20.00</b></div>
    <div class="rcrow small"><span><i class="dot" style="background:#c6f542"></i>Artificial Inu</span><b>35% · $17.50</b></div>
@@ -48,22 +48,22 @@
  </section>
 
  <section class="tool" id="tool">
-  <div class="toolhead"><div><h2>Build your weekly mix</h2><p class="sub">Four steps, one standing rule. Everything below updates as you move it.</p></div><span class="stepcount">Step 1 of 4 · Amount</span></div>
+  <div class="toolhead"><div><h2>Build your weekly mix</h2><p class="sub">Four steps, one standing rule. Everything below updates as you move it.</p></div><span class="stepcount">4 steps · one standing rule</span></div>
 
   <p class="label">1 · Weekly amount</p>
   <div class="amounts" id="amounts">
-   <button class="amt" data-amt="25">$25 / week</button><button class="amt on" data-amt="50">$50 / week</button><button class="amt" data-amt="100">$100 / week</button>
-   <label class="custom">$<input id="custom" type="number" min="1" max="100000" placeholder="custom" aria-label="Custom weekly amount"></label>
+   <button class="amt" data-amt="25" aria-pressed="false">$25 / week</button><button class="amt on" data-amt="50" aria-pressed="true">$50 / week</button><button class="amt" data-amt="100" aria-pressed="false">$100 / week</button>
+   <label class="custom">$<input id="custom" type="number" min="1" max="100000" step="any" inputmode="decimal" placeholder="custom" aria-label="Custom weekly amount"></label>
   </div>
 
   <p class="label">2 · Goal preset, then tune the sliders</p>
   <div class="presets">
-   <button class="chip" data-preset="steady">Steady <b>Bedrock · Elon · Megacap</b></button>
-   <button class="chip on" data-preset="ai">AI growth <b>AI Boom · Artificial Inu · Compute</b></button>
-   <button class="chip" data-preset="broad">Broad bag <b>Megacap · Compute · Bedrock</b></button>
+   <button class="chip" data-preset="steady" aria-pressed="false">Steady <b>Bedrock · Elon · Megacap</b></button>
+   <button class="chip on" data-preset="ai" aria-pressed="true">AI growth <b>AI Boom · Artificial Inu · Compute</b></button>
+   <button class="chip" data-preset="broad" aria-pressed="false">Broad bag <b>Megacap · Compute · Bedrock</b></button>
   </div>
   <div class="mixbar" id="mixbar" aria-hidden="true"></div>
-  <div class="slots" id="slots"></div>
+  <div class="slots" id="slots"><p class="sub">Loading live baskets.</p></div>
   <div id="planout"></div>
 
   <div id="exposurewrap">
@@ -78,7 +78,7 @@
    <p class="sub">Tell VaultMix what your mix looks like today and what the vault is worth. Move a target slider above and the drift trades update. This is the trade list that brings you back to your rules.</p>
    <div class="currents" id="currents"></div>
    <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center">
-    <label class="pv">Vault value $<input id="pv" type="number" min="1" value="500" aria-label="Current vault value in dollars"></label>
+    <label class="pv">Vault value $<input id="pv" type="number" min="0" step="any" inputmode="decimal" value="500" aria-label="Current vault value in dollars"></label>
    </div>
    <div id="drift"></div>
   </div>
@@ -87,16 +87,16 @@
    <h3>The price guard: Elysium precompiles, live</h3>
    <p class="sub" id="guardsource">Reading HyperCore mark, oracle and best bid/ask from Elysium testnet alpha precompiles (chain 99801). Composites above are Montra mainnet catalogue baskets. The guard is testnet alpha, and it says so.</p>
    <div class="guardbtns" id="guardbtns">
-    <button class="gbtn on" data-guard="ETH">ETH guard</button>
-    <button class="gbtn" data-guard="SOL">SOL guard</button>
-    <button class="gbtn" data-guard="HYPE">HYPE guard</button>
+    <button class="gbtn on" data-guard="ETH" aria-pressed="true">ETH guard</button>
+    <button class="gbtn" data-guard="SOL" aria-pressed="false">SOL guard</button>
+    <button class="gbtn" data-guard="HYPE" aria-pressed="false">HYPE guard</button>
    </div>
-   <div id="guardout"><p class="sub">Fetching precompile prices.</p></div>
+   <div id="guardout" aria-live="polite"><p class="sub">Fetching precompile prices.</p></div>
    <div class="actions">
     <button class="btn lime" id="prepare">Prepare this rebalance</button>
     <button class="btn ghost" id="copylink">Copy link to this mix</button>
    </div>
-   <p class="sub" id="prepareout" style="margin-top:12px"></p>
+   <p class="sub" id="prepareout" aria-live="polite" style="margin-top:12px"></p>
   </div>
  </section>
 

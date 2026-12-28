@@ -128,6 +128,17 @@ h1 .blue{color:var(--blue)}
 footer{margin-top:36px;padding-top:22px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
 footer a{font-weight:650;text-decoration:none}
 .error{color:#ff8a7a;font-weight:650;text-align:center;padding:30px}
+/* touch targets + visible focus (fresh-user mobile pass) */
+.btn,.amt,.chip,.gbtn,.cta{min-height:44px}
+.sidenav a{min-height:44px;display:flex;align-items:center}
+.slot select{min-height:44px}
+.slot input[type=range],.current input[type=range]{height:40px}
+.custom,.pv{min-height:44px}
+.custom input,.pv input{min-height:32px}
+.brand{min-height:44px}
+footer a{display:inline-block;padding:10px 2px}
+.faq summary{min-height:44px;display:flex;align-items:center}
+:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
 @media(max-width:980px){
  body{grid-template-columns:minmax(0,1fr);overflow-x:hidden}
  .side{position:static;height:auto;padding:16px 18px 12px;border-right:none;border-bottom:1px solid var(--line)}

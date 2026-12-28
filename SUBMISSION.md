@@ -18,7 +18,7 @@ Then the guard. Before a rebalance is prepared, VaultMix reads HyperCore mark, o
 Does your project use Elysium precompiles? Yes, honestly. The guard runs on them live, and the repo ships the Solidity adapter and guard contract that run the same rule onchain. The baskets are Montra's mainnet catalogue; the guard reads Elysium testnet alpha, chain 99801, and labels itself. At build time ETH agreed within 0.06% while HYPE's testnet oracle was stale at $110.50 against a $69.267 mark, so the HYPE guard refuses on screen. A guard that never refuses is decoration.
 
 ## Links
-- Live app: PENDING DEPLOY
+- Live app: https://vaultmix.vercel.app
 - GitHub: https://github.com/fawazfff/VaultMix
 - Demo video: demo/VaultMix-demo.mp4 (90s, Kokoro bm_george open-source voice, flowing burned captions, visible cursor clicks; local file, binary not in repo snapshot)
 
@@ -32,6 +32,6 @@ I built VaultMix for @MontraXYZ Composites: pick $50 a week and a goal, split it
 
 Every rebalance is guarded by live Elysium precompile prices. Mark and oracle disagree by over 1%? Refused. HYPE's testnet oracle is stale right now, so watch it refuse.
 
-PENDING LIVE URL
+https://vaultmix.vercel.app
 
 #Montra #Composites #Elysium
