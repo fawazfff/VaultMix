@@ -18,7 +18,7 @@
  <div class="sideguard">
   <b>Guard rule</b>
   <p>Mark and oracle must agree within <strong>1%</strong>, read live from Elysium precompiles, or the rebalance is refused.</p>
-  <a href="#guard">See it refuse HYPE →</a>
+  <a href="#guard">See the guard refuse HYPE</a>
  </div>
  <p class="sidefoot">Montra Composites catalogue, mainnet. Guard prices, Elysium testnet alpha. Both labelled, never blended.</p>
 </aside>
@@ -26,55 +26,55 @@
 <main id="top">
  <div class="topbar">
   <span class="crumb">VaultMix <span>/</span> Weekly rule</span>
-  <span class="live" id="livetag">Fetching live baskets</span>
+  <span class="livestatus" id="livetag">Fetching the basket catalogue</span>
   <a class="cta" href="#tool">Mix my $50</a>
  </div>
 
  <section class="hero">
   <div>
-   <p class="badge"><b>Live</b> <span id="catcount">loading baskets</span></p>
-   <h1>One weekly amount.<br>Split across baskets <span class="blue">by rules.</span></h1>
+   <p class="catstatus" id="catcount">Loading the Montra basket catalogue.</p>
+   <h1>Split one weekly amount across three baskets, by rules you set.</h1>
    <p class="lede">Buying one basket weekly is easy. Buying the right mix, every week, at the right weights, is where people drift. VaultMix is the rule book: set the amount and the goal, split it across three live Montra Composites, see what you really own underneath, and rebalance only when live prices say it is safe.</p>
    <div class="herobtns"><a class="btn lime" href="#tool">Build my weekly mix</a><a class="btn ghost" href="how-it-works.html">How it works</a></div>
   </div>
   <div class="rulecard" aria-label="How the weekly rule works">
-   <div class="rcrow"><span>Example rule, every week</span><b>$50 goes in</b></div>
+   <div class="rcrow"><span>Example only: this rule, every week</span><b>$50 goes in</b></div>
    <div class="rcbar"><i style="width:40%;background:#2f7bff"></i><i style="width:35%;background:#c6f542"></i><i style="width:25%;background:#ff6a1a"></i></div>
-   <div class="rcrow small"><span><i class="dot" style="background:#2f7bff"></i>AI Boom</span><b>40% · $20.00</b></div>
-   <div class="rcrow small"><span><i class="dot" style="background:#c6f542"></i>Artificial Inu</span><b>35% · $17.50</b></div>
-   <div class="rcrow small"><span><i class="dot" style="background:#ff6a1a"></i>Compute</span><b>25% · $12.50</b></div>
+   <div class="rcrow small"><span><i class="dot" style="background:#2f7bff"></i>AI Boom</span><b>40%, $20.00</b></div>
+   <div class="rcrow small"><span><i class="dot" style="background:#c6f542"></i>Artificial Inu</span><b>35%, $17.50</b></div>
+   <div class="rcrow small"><span><i class="dot" style="background:#ff6a1a"></i>Compute</span><b>25%, $12.50</b></div>
    <div class="rcguard">Then the guard checks mark vs oracle onchain before any rebalance. Gap over 1%? Refused.</div>
   </div>
  </section>
 
  <section class="tool" id="tool">
-  <div class="toolhead"><div><h2>Build your weekly mix</h2><p class="sub">Four steps, one standing rule. Everything below updates as you move it.</p></div><span class="stepcount">4 steps · one standing rule</span></div>
+  <div class="toolhead"><div><h2>Build your weekly mix</h2><p class="sub">Work through the four parts below. The split, the exposure and the drift trades all update as you move the sliders.</p></div></div>
 
-  <p class="label">1 · Weekly amount</p>
+  <h3 class="label">Step 1: choose the weekly amount</h3>
   <div class="amounts" id="amounts">
    <button class="amt" data-amt="25" aria-pressed="false">$25 / week</button><button class="amt on" data-amt="50" aria-pressed="true">$50 / week</button><button class="amt" data-amt="100" aria-pressed="false">$100 / week</button>
    <label class="custom">$<input id="custom" type="number" min="1" max="100000" step="any" inputmode="decimal" placeholder="custom" aria-label="Custom weekly amount"></label>
   </div>
 
-  <p class="label">2 · Goal preset, then tune the sliders</p>
+  <h3 class="label">Step 2: pick a goal preset, then tune the sliders</h3>
   <div class="presets">
-   <button class="chip" data-preset="steady" aria-pressed="false">Steady <b>Bedrock · Elon · Megacap</b></button>
-   <button class="chip on" data-preset="ai" aria-pressed="true">AI growth <b>AI Boom · Artificial Inu · Compute</b></button>
-   <button class="chip" data-preset="broad" aria-pressed="false">Broad bag <b>Megacap · Compute · Bedrock</b></button>
+   <button class="chip" data-preset="steady" aria-pressed="false">Steady <b>(Bedrock, Elon, Megacap)</b></button>
+   <button class="chip on" data-preset="ai" aria-pressed="true">AI growth <b>(AI Boom, Artificial Inu, Compute)</b></button>
+   <button class="chip" data-preset="broad" aria-pressed="false">Broad bag <b>(Megacap, Compute, Bedrock)</b></button>
   </div>
   <div class="mixbar" id="mixbar" aria-hidden="true"></div>
   <div class="slots" id="slots"><p class="sub">Loading live baskets.</p></div>
   <div id="planout"></div>
 
   <div id="exposurewrap">
-   <p class="label">3 · What you actually own, unpacked</p>
+   <h3 class="label">Step 3: check what you actually own, unpacked</h3>
    <p class="sub">Three baskets can hide the same token three times. VaultMix unpacks every leg and adds it up by token, so overlaps cannot hide.</p>
    <div class="exposure" id="exposure"></div>
    <p class="fine" id="dustnote"></p>
   </div>
 
   <div id="driftwrap">
-   <p class="label">4 · Rebalance drift</p>
+   <h3 class="label">Step 4: plan the rebalance drift trades</h3>
    <p class="sub">Tell VaultMix what your mix looks like today and what the vault is worth. Move a target slider above and the drift trades update. This is the trade list that brings you back to your rules.</p>
    <div class="currents" id="currents"></div>
    <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center">
@@ -102,15 +102,15 @@
 
  <section class="why">
   <h2>A vault of baskets needs a guard, not a group chat.</h2>
-  <div class="whycards">
-   <article><span class="wnum bluebg">Rules</span><h3>The split is decided once</h3><p>Amount, goal, weights. The same rule runs every week, so a good week does not turn into a concentrated bet by accident.</p></article>
-   <article><span class="wnum limebg">Exposure</span><h3>Overlaps cannot hide</h3><p>Live leg weights from all three baskets are unpacked and aggregated. If you own the same token three times, you see one honest number.</p></article>
-   <article><span class="wnum orangebg">Guard</span><h3>Bad prices get refused</h3><p>Before any rebalance, VaultMix asks HyperCore itself, through Elysium's read precompiles, whether mark and oracle agree. Over 1% apart, nothing is prepared.</p></article>
+  <div class="whyrows">
+   <article><h3>The split is decided once, then it repeats</h3><p>You set the amount, the goal and the weights one time. The same rule runs every week after that, so a good week does not turn into a concentrated bet by accident.</p></article>
+   <article><h3>Overlaps between baskets cannot hide</h3><p>Live leg weights from all three baskets are unpacked and added up by token. If you own the same token three times, you see one honest number for it.</p></article>
+   <article><h3>Bad prices get refused before anything is prepared</h3><p>Before any rebalance, VaultMix asks HyperCore itself, through Elysium's read precompiles, whether mark and oracle agree. Over 1% apart, nothing is prepared.</p></article>
   </div>
  </section>
 
  <section class="faq">
-  <h2>Straight answers</h2>
+  <h2>Questions people ask before trusting the rule</h2>
   <details><summary>Does VaultMix hold my money or place trades?</summary><p>No. It is a planning rule book. It prepares the exact split and drift trade list; signing and custody stay with you.</p></details>
   <details><summary>Where do the basket prices and weights come from?</summary><p>Montra's live Composites catalogue. Dollar splits are allocation times each leg's live weight; shares are dollars divided by the basket's live catalogue value.</p></details>
   <details><summary>Why does the HYPE guard refuse?</summary><p>On Elysium testnet alpha, HYPE's oracle price is stale and far from its mark price. The gap is over the 1% limit, so the guard refuses rather than pricing a rebalance on a stale oracle. That refusal is the guard working.</p></details>
@@ -118,7 +118,7 @@
  </section>
 
  <p class="fine">Splits are exact from live leg weights: allocation times weightBps divided by 10,000. Shares are dollars divided by each basket's live catalogue value. Guard prices come from Elysium testnet alpha precompiles at 0x...0806 (mark), 0x...0807 (oracle), 0x...0809 (HyperCore block) and 0x...080e (best bid/ask), read with raw ABI eth_call, no selector. Asset ids verified through perpAssetInfo at 0x...080a. Design adapted from Oravo, a free Framer template for automated investing, recoloured in Montra blue, lime and orange.</p>
- <footer>VaultMix, built for the Montra Composites competition. <a href="how-it-works.html">How it works</a> · <a href="#tool">Build a mix</a></footer>
+ <footer>VaultMix, built for the Montra Composites competition. <a href="how-it-works.html">How it works</a> <a href="#tool">Build a mix</a></footer>
 </main>
 <script src="logic.js"></script><script src="app.js"></script>
 </body></html>

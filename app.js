@@ -87,7 +87,7 @@ function renderSlots(rebuild=true){
  }
  $('#planout').innerHTML=`<div class="verdict friendly" style="margin-top:16px"><div><h3>${VaultMix.money(amount)} every week, three baskets, one rule</h3>
  <p>${p.map(x=>`${esc(x.name)} ${VaultMix.money(x.dollars)}`).join(', ')}. Four weeks at this rule is ${VaultMix.money(amount*4)} split the same way. That is arithmetic, not a return promise.</p></div>
- <div class="facts"><div class="fact"><b>${slots.reduce((a,s)=>a+s.basket.legs.length,0)}</b><small>legs under the hood</small></div>
+ <div class="facts"><div class="fact"><b>${slots.reduce((a,s)=>a+s.basket.legs.length,0)}</b><small>underlying legs in total</small></div>
  <div class="fact"><b>3</b><small>basket trades a week</small></div></div></div>`;
  const ex=VaultMix.exposure(amount,slots);
  const topPct=ex.length?ex[0].pct:0;
@@ -195,14 +195,14 @@ function usableBaskets(data){
   try{
    const found=usableBaskets(await fetchJson(url,timeout,attempts));
    if(found.length>=3){baskets=found;loaded=true;
-    $('#catcount').textContent=baskets.length+(live?' live Montra baskets':' baskets, catalogue snapshot');
-    $('#livetag').textContent=(live?'Live: ':'Snapshot: ')+baskets.length+' Composites';
+    $('#catcount').textContent=live?('Catalogue loaded: '+baskets.length+' Montra baskets, read live.'):('Catalogue snapshot loaded: '+baskets.length+' Montra baskets.');
+    $('#livetag').textContent=(live?'Catalogue read live, ':'Catalogue from snapshot, ')+baskets.length+' Composites';
     break;
    }
   }catch(e){}
  }
  if(!loaded){
-  $('#catcount').textContent='catalogue unavailable';
+  $('#catcount').textContent='The basket catalogue could not be loaded.';
   $('#livetag').textContent='Catalogue unreachable';
   $('#slots').innerHTML='<p class="error">VaultMix could not load the Montra basket catalogue, live or snapshot. Check your connection and reload. No plan is shown rather than a made-up one.</p>';
  }else{
